@@ -1,0 +1,10 @@
+- track id 3x3 indoor raw clips for dataset (done)
+- yolov8n-pose for human pose modeling (done)
+- generate player map on where people are (from topdown view) (done)
+- real-time software of this running (done)
+- possible predictive modeling
+
+https://huggingface.co/docs/hub/datasets-usage
+https://arxiv.org/html/2503.18282v1
+https://www.ycombinator.com/companies/playvision
+https://www.withplayvision.ai/
