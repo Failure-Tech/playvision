@@ -1,8 +1,10 @@
 import tkinter as tk
 import json
 
+canvas_width, canvas_height = 200, 200
+
 root = tk.Tk()
-canvas = tk.Canvas(root, width=500, height=150, background="white")
+canvas = tk.Canvas(root, width=canvas_width, height=canvas_height, background="white")
 root.title("Testing DRwaing")
 canvas.pack(expand = True, fill = "both")
 
@@ -11,9 +13,9 @@ line_points = []
 line_id = None
 global_line_id = 0
 
-def draw_line(event):
+def draw_line(event: tk.EventType):
     global line_id
-    line_points.extend((event.x, event.y))
+    line_points.extend([[event.x, event.y]])
     # global_line.append(line_points)
     # print(f"LINE POINTS: {line_points}")
     if line_id is not None:
@@ -21,11 +23,11 @@ def draw_line(event):
         canvas.delete(line_id)
     line_id = canvas.create_line(line_points)
 
-def set_start(event):
+def set_start(event: tk.EventType):
     # print(f"EVENTS: {event.x}, {event.y}")
-    line_points.extend((event.x, event.y))
+    line_points.extend([[event.x, event.y]])
 
-def end_line(event):
+def end_line(event: tk.EventType):
     global line_id
     global global_line_id
 
@@ -46,7 +48,7 @@ def end_line(event):
     line_points.clear()
     line_id = None
 
-def pixel(event):
+def pixel(event: tk.EventType):
     x1, y1 = (event.x-1), (event.y-1)
     x2, y2 = (event.x+1), (event.y+1)
 
